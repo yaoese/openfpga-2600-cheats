@@ -51,6 +51,10 @@ module Atari7800 (
 	input  logic  [7:0] fw_data,
 `endif
 	input  logic        clk_sys,
+	// Cheats mod (Pocket): MiSTer .gg codes on the 6507 read data (clk_sys)
+	input  logic         gg_reset,
+	input  logic         gg_en,
+	input  logic [128:0] gg_code,
 	input  logic        reset,
 	input  logic        pause,
 	output logic  [7:0] RED,
@@ -626,6 +630,22 @@ module Atari7800 (
 		.PA_read      (PAread)
 	);
 
+	// Cheats mod: block-RAM code table (cheat_lookup.sv) between the bus and the CPU
+	wire       genie_ovr;
+	wire [7:0] genie_data;
+	CODES_RAM #(.ADDR_WIDTH(16), .DATA_WIDTH(8), .INDEX_W(11), .REG_OUT(0)) cheat_codes (
+		.clk        (clk_sys),
+		.reset      (gg_reset),
+		.enable     (gg_en),
+		.addr_in    (cpu_AB),
+		.data_in    (read_DB),
+		.code       (gg_code),
+		.available  (),
+		.genie_ovr  (genie_ovr),
+		.genie_data (genie_data)
+	);
+	wire [7:0] cheat_DB = genie_ovr ? genie_data : read_DB;
+
 	M6502C cpu_inst
 	( .ss_en(ss_en), .ss_frz(ss_frz), .ss_si(ss_c9), .ss_so(ss_c10),
 		.pclk1        (pclk1_raw),
@@ -635,7 +655,7 @@ module Atari7800 (
 		.clk_sys      (clk_sys),
 		.reset        (effective_reset),
 		.AB           (cpu_AB),
-		.DB_IN        (read_DB),
+		.DB_IN        (cheat_DB),
 		.DB_OUT       (write_DB),
 		.DB_OE        (cpu_DB_oe),
 		.AB_OE        (cpu_AB_oe),

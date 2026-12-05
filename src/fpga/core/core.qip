@@ -106,3 +106,9 @@ set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) b
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) bupchip/bup_status_osd.sv]
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) bupchip/bupchip_pocket.sv]
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) ../mister/rtl/bupchip_peripheral.sv]
+
+# Cheats mod
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) cheats/cheat_lookup.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) cheats/cheat_data_loader.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) cheats/cheat_manager.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) cheats/pocket_cheats.sv ]

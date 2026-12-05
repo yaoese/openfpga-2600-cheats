@@ -2,12 +2,14 @@
   "core": {
     "magic": "APF_VER_1",
     "metadata": {
-      "platform_ids": ["2600"],
-      "shortname": "2600",
-      "description": "Atari 2600 (VCS), from the MiSTer Atari7800 core by Kitrinx",
+      "platform_ids": [
+        "2600"
+      ],
+      "shortname": "2600Cheats",
+      "description": "Atari 2600 (VCS), from the MiSTer Atari7800 core by Kitrinx (cheats mod)",
       "author": "Miasmark",
       "url": "https://github.com/Miasmark/openFPGA-2600",
-      "version": "1.1.0",
+      "version": "1.1.0-cheats.1",
       "date_release": "2026-11-16"
     },
     "framework": {

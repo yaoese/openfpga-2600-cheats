@@ -33,6 +33,11 @@ module atari2600_pocket
 	input  wire        pll_busy,        // clk_74a: PLL retune (PAL/NTSC) in progress
 	input  wire        reset_in,        // host reset / menu reset, clk_sys
 
+	// Cheats mod (clk_sys)
+	input  wire         gg_reset,
+	input  wire         gg_en,
+	input  wire [128:0] gg_code,
+
 	// Download stream (clk_sys, one clk_sys cycle per byte). The 7800 core's
 	// 7800 BIOS, HSC firmware and BupChip firmware slots are gone.
 	input  wire        cart_download,
@@ -1284,6 +1289,9 @@ Atari7800 main
 	.fw_addr      (ioctl_addr[10:0]),
 	.fw_data      (ioctl_dout),
 	.clk_sys      (clk_sys),
+	.gg_reset     (gg_reset),
+	.gg_en        (gg_en),
+	.gg_code      (gg_code),
 	.reset        (reset_m),
 `ifdef POCKET_DARIA
 	.loading      (cart_download || mapper_init_busy || daria_hold),

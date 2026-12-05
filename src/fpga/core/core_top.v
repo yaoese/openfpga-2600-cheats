@@ -838,7 +838,35 @@ end
     wire    [15:0]  audio_l, audio_r;
     wire            dram_dqml, dram_dqmh;
 
+// Cheats mod: cheat file slot 12 (0x50000000), menu registers 0x10000300 / 0x10000400.
+    reg             cart_download_d = 1'b0;
+always @(posedge clk_sys) cart_download_d <= cart_download;
+    wire            cheats_enabled;
+    wire            gg_reset;
+    wire    [128:0] gg_code;
+pocket_cheats #(
+    .MODE_ADDR      ( 32'h10000300 ),
+    .SWITCH_BASE    ( 32'h10000400 ),
+    .MAX_CODES      ( 64 ),
+    .RESET_WAIT     ( 2100 )
+) cheats (
+    .clk_74a                ( clk_74a ),
+    .clk_sys                ( clk_sys ),
+    .bridge_wr              ( bridge_wr ),
+    .bridge_endian_little   ( bridge_endian_little ),
+    .bridge_addr            ( bridge_addr ),
+    .bridge_wr_data         ( bridge_wr_data ),
+    .clear                  ( cart_download & ~cart_download_d ),
+    .hold                   ( 1'b0 ),
+    .cheats_enabled         ( cheats_enabled ),
+    .gg_reset               ( gg_reset ),
+    .gg_code                ( gg_code )
+);
+
 atari2600_pocket atari (
+    .gg_reset       ( gg_reset ),
+    .gg_en          ( cheats_enabled ),
+    .gg_code        ( gg_code ),
     .clk_sys        ( clk_sys ),
     .clk_sdram      ( clk_sdram ),
 `ifdef POCKET_BUPCHIP
